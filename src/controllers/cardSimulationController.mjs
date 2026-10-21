@@ -27,6 +27,7 @@ function buildRatePeriods(rateHistoryRows, fallbackRate) {
   for (const row of rateHistoryRows) {
     periods.push({ startDate: row.effective_date, rate: Number(row.new_rate) });
   }
+  console.log(`Rate periods: ${JSON.stringify(periods, null, 2)}`);
   return periods;
 }
 

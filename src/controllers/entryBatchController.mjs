@@ -470,6 +470,7 @@ export const approveEntryBatch = async (req, res) => {
 
     if (rowErrors.length) {
       await client.query("ROLLBACK");
+      console.log(rowErrors);
       return res.status(400).json({
         status: "fail",
         message: "Balances have changed since this sheet was entered — fix the flagged rows and try again",

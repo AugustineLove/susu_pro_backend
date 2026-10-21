@@ -163,12 +163,12 @@ export function cashCoaCode(paymentMethod, user) {
   // =========================
   if (method === "momo") return "1010-03";
   if (method === "bank") return "1020-01";
-  if (method === "cash") return "1010-60";
+  if (method === "cash") return "1010-01";
 
   // =========================
   // FALLBACK
   // =========================
-  return "1010-60";
+  return "1010-01";
 }
 
 // ─────────────────────────────────────────────────────────────
