@@ -575,19 +575,24 @@ export const rejectBackdatedTransaction = async (req, res) => {
         new Error("This is a same-day transaction. Use the standard rejectTransaction endpoint."),
         { status: 400 }
       );
+      // console.log(`Backdated ${tx.type} transaction ${transactionId} rejected by ${rejected_by}${reason ? `: ${reason}` : 'ss'}`);
 
     // No balance or JE changes — simply mark as rejected.
     const updatedTx = await client.query(
       `UPDATE transactions
-       SET status      = 'rejected',
-           description = COALESCE(description, '') || CASE WHEN $1 IS NOT NULL THEN ' | Rejected: ' || $1 ELSE '' END,
-           approved_by = $2,
-           approved_at = NOW()
-       WHERE id = $3
-       RETURNING *`,
+      SET status = 'rejected',
+          description = COALESCE(description, '') ||
+              CASE
+                  WHEN $1::TEXT <> '' THEN ' | Rejected: ' || $1::TEXT
+                  ELSE ''
+              END,
+          approved_by = $2,
+          approved_at = NOW()
+      WHERE id = $3
+      RETURNING *`,
       [reason || '', rejected_by, transactionId]
     );
-
+    
     await client.query("COMMIT");
 
     return res.status(200).json({
